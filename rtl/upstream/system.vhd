@@ -420,7 +420,7 @@ architecture Behavioral of system is
 	signal mc8123_D_out    : std_logic_vector(7 downto 0);
 	signal segadect2_D_out : std_logic_vector(7 downto 0);
 
-	signal GENIE		: boolean;
+	signal GENIE		: std_logic;
 	signal GENIE_DO	: std_logic_vector(7 downto 0);
 	signal GENIE_DI   : std_logic_vector(7 downto 0);
 	signal gg_link_nmi_n: std_logic;
@@ -457,10 +457,12 @@ architecture Behavioral of system is
 	signal jang_rev3, jang_rev4   : std_logic := '0';
 	signal janggun_reverse_active : std_logic := '0';
 
-	component CODES is
+	component CODES_RAM is
 		generic(
 			ADDR_WIDTH  : in integer := 16;
-			DATA_WIDTH  : in integer := 8
+			DATA_WIDTH  : in integer := 8;
+			INDEX_W     : in integer := 11;
+			REG_OUT     : in integer := 0
 		);
 		port(
 			clk         : in  std_logic;
@@ -470,7 +472,7 @@ architecture Behavioral of system is
 			data_in     : in  std_logic_vector(7 downto 0);
 			code        : in  std_logic_vector(128 downto 0);
 			available   : out std_logic;
-			genie_ovr   : out boolean;
+			genie_ovr   : out std_logic;
 			genie_data  : out std_logic_vector(7 downto 0)
 		);
 	end component;
@@ -505,10 +507,13 @@ architecture Behavioral of system is
 begin
 
 	-- Game Genie
-	GAMEGENIE : component CODES
+	-- Block RAM code table (cheat_lookup.sv), replaces the parallel CODES module
+	GAMEGENIE : component CODES_RAM
 	generic map(
 		ADDR_WIDTH => 16,
-		DATA_WIDTH => 8
+		DATA_WIDTH => 8,
+		INDEX_W => 11,
+		REG_OUT => 0
 	)
 	port map(
 		clk => clk_sys,
@@ -522,7 +527,7 @@ begin
 		genie_data => GENIE_DO
 	);
 	
-	GENIE_DI <= GENIE_DO when GENIE else D_out;
+	GENIE_DI <= GENIE_DO when GENIE = '1' else D_out;
 
 	z80_inst: entity work.T80s
 	generic map(

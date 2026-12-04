@@ -698,6 +698,11 @@ module core_top (
   reg [2:0] mapper_sel = 0;
   reg       tms_palette = 0;
 
+  // Cheats: cheat_mode[0] = cheats on, cheat_mode[1] = use the per-cheat switches
+  // (per-game menu), otherwise every code in the loaded file is active.
+  reg [1:0]  cheat_mode = 0;
+  reg [15:0] cheat_switches = 0;
+
   localparam [13:0] RESET_PULSE = 14'd8000;  // ~108 us at 74.25 MHz
   reg  [13:0] reset_counter = 0;
   wire        core_reset = (reset_counter != 0);
@@ -728,8 +733,12 @@ module core_top (
           reset_counter <= RESET_PULSE;
         end
         32'h000000A4: tms_palette <= bridge_wr_data[0];
+        32'h00000300: cheat_mode <= bridge_wr_data[1:0];
         32'hF0000000: reset_counter <= RESET_PULSE;
       endcase
+
+      // 0x400-0x43C: one switch per cheat (per-game menu)
+      if (bridge_addr[31:6] == 26'h10) cheat_switches[bridge_addr[5:2]] <= bridge_wr_data[0];
     end
   end
 
@@ -1363,6 +1372,58 @@ module core_top (
 
   // ss_freeze plus gated ce's, as MiSTer SMS.sv. ce gating alone is not enough:
   // system.vhd guards write enables and mapper registers on ss_freeze directly.
+  // ---- Cheats ----
+  // Cheat file loader (chip32 loads data slot 12 to 0x50000000). Matched by address.
+  wire        cheat_wr;
+  wire [27:0] cheat_addr;
+  wire [7:0]  cheat_dout;
+
+  data_loader #(
+      .ADDRESS_MASK_UPPER_4(4'h5)
+  ) cheat_loader (
+      .clk_74a             (clk_74a),
+      .clk_memory          (clk_sys),
+      .bridge_wr           (bridge_wr),
+      .bridge_endian_little(bridge_endian_little),
+      .bridge_addr         (bridge_addr),
+      .bridge_wr_data      (bridge_wr_data),
+      .write_en            (cheat_wr),
+      .write_addr          (cheat_addr),
+      .write_data          (cheat_dout)
+  );
+
+  wire [15:0] cheat_group_en = cheat_mode[1] ? cheat_switches : 16'hFFFF;
+  wire [15:0] cheat_group_en_s;
+  wire        cheats_enabled_s;
+  synch_3 #(.WIDTH(17)) cheat_settings_s (
+      {cheat_group_en, cheat_mode[0]},
+      {cheat_group_en_s, cheats_enabled_s},
+      clk_sys
+  );
+
+  reg downloading_d = 0;
+  always @(posedge clk_sys) downloading_d <= downloading_s;
+
+  wire         gg_reset;
+  wire [128:0] gg_code;
+
+  cheat_manager #(
+      .MAX_CODES (64),
+      .RESET_WAIT(2100)   // CODES_RAM clears 2048 entries
+  ) cheat_manager (
+      .clk         (clk_sys),
+      .wr          (cheat_wr),
+      .addr        (cheat_addr),
+      .din         (cheat_dout),
+      .clear       (downloading_s & ~downloading_d),
+      .hold        (1'b0),
+      .group_en    (cheat_group_en_s),
+      .gg_reset    (gg_reset),
+      .gg_code     (gg_code),
+      .stored_count(),
+      .active_count()
+  );
+
   system #(
       .MAX_SPPL(63),
       .BASE_DIR("../rtl/upstream/")
@@ -1386,9 +1447,9 @@ module core_top (
       .ext_gg_bios_loaded(1'b0),
       .GG_BIOSWEN     (1'b0),
 
-      .GG_EN      (1'b0),
-      .GG_CODE    (129'd0),
-      .GG_RESET   (1'b0),
+      .GG_EN      (~cheats_enabled_s),
+      .GG_CODE    (gg_code),
+      .GG_RESET   (gg_reset),
       .GG_AVAIL   (),
       .gg_link_en (link_active),
       .gg_link_in ({1'b1, si_sync, 5'b11111}),  // {PC6, PC5=RxD, PC4..PC0 idle}

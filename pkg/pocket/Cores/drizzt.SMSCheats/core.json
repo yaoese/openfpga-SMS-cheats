@@ -3,14 +3,14 @@
     "magic": "APF_VER_1",
     "metadata": {
       "platform_ids": [
-        "sg1000"
+        "sms"
       ],
-      "shortname": "SG-1000",
-      "description": "Sega SG-1000",
+      "shortname": "SMSCheats",
+      "description": "Sega Master System (cheats mod)",
       "author": "drizzt",
       "url": "https://github.com/drizzt/openfpga-SMS",
-      "version": "1.6.1",
-      "date_release": "2026-09-05"
+      "version": "1.6.1-cheats.1",
+      "date_release": "2026-12-05"
     },
     "framework": {
       "target_product": "Analogue Pocket",

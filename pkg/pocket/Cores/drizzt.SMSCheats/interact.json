@@ -11,6 +11,17 @@
         "value": 1
       },
       {
+        "name": "Enable Cheats",
+        "id": 15,
+        "type": "check",
+        "enabled": true,
+        "persist": true,
+        "address": "0x00000300",
+        "writeonly": true,
+        "defaultval": 0,
+        "value": 1
+      },
+      {
         "name": "Region",
         "id": 20,
         "type": "list",
@@ -20,8 +31,14 @@
         "writeonly": true,
         "defaultval": 0,
         "options": [
-          { "name": "US/EU", "value": 0 },
-          { "name": "Japan", "value": 1 }
+          {
+            "name": "US/EU",
+            "value": 0
+          },
+          {
+            "name": "Japan",
+            "value": 1
+          }
         ]
       },
       {
@@ -34,8 +51,14 @@
         "writeonly": true,
         "defaultval": 0,
         "options": [
-          { "name": "NTSC", "value": 0 },
-          { "name": "PAL", "value": 1 }
+          {
+            "name": "NTSC",
+            "value": 0
+          },
+          {
+            "name": "PAL",
+            "value": 1
+          }
         ]
       },
       {
@@ -48,8 +71,14 @@
         "writeonly": true,
         "defaultval": 0,
         "options": [
-          { "name": "Enabled", "value": 0 },
-          { "name": "Disabled", "value": 1 }
+          {
+            "name": "Enabled",
+            "value": 0
+          },
+          {
+            "name": "Disabled",
+            "value": 1
+          }
         ]
       },
       {
@@ -62,8 +91,14 @@
         "writeonly": true,
         "defaultval": 0,
         "options": [
-          { "name": "Standard", "value": 0 },
-          { "name": "All", "value": 1 }
+          {
+            "name": "Standard",
+            "value": 0
+          },
+          {
+            "name": "All",
+            "value": 1
+          }
         ]
       },
       {
@@ -76,8 +111,14 @@
         "writeonly": true,
         "defaultval": 0,
         "options": [
-          { "name": "BG Color", "value": 0 },
-          { "name": "Black", "value": 1 }
+          {
+            "name": "BG Color",
+            "value": 0
+          },
+          {
+            "name": "Black",
+            "value": 1
+          }
         ]
       },
       {
@@ -90,8 +131,14 @@
         "writeonly": true,
         "defaultval": 0,
         "options": [
-          { "name": "Internal", "value": 0 },
-          { "name": "Disable", "value": 1 }
+          {
+            "name": "Internal",
+            "value": 0
+          },
+          {
+            "name": "Disable",
+            "value": 1
+          }
         ]
       },
       {
@@ -104,12 +151,30 @@
         "writeonly": true,
         "defaultval": 0,
         "options": [
-          { "name": "Auto", "value": 0 },
-          { "name": "Sega", "value": 1 },
-          { "name": "Codemasters", "value": 2 },
-          { "name": "Korean", "value": 3 },
-          { "name": "Linear", "value": 4 },
-          { "name": "Dahjee", "value": 5 }
+          {
+            "name": "Auto",
+            "value": 0
+          },
+          {
+            "name": "Sega",
+            "value": 1
+          },
+          {
+            "name": "Codemasters",
+            "value": 2
+          },
+          {
+            "name": "Korean",
+            "value": 3
+          },
+          {
+            "name": "Linear",
+            "value": 4
+          },
+          {
+            "name": "Dahjee",
+            "value": 5
+          }
         ]
       },
       {
@@ -122,8 +187,14 @@
         "writeonly": true,
         "defaultval": 0,
         "options": [
-          { "name": "SMS VDP", "value": 0 },
-          { "name": "TMS9918", "value": 1 }
+          {
+            "name": "SMS VDP",
+            "value": 0
+          },
+          {
+            "name": "TMS9918",
+            "value": 1
+          }
         ]
       }
     ],

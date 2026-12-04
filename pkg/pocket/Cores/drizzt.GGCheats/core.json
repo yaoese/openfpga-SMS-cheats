@@ -5,12 +5,12 @@
       "platform_ids": [
         "gg"
       ],
-      "shortname": "GG",
-      "description": "Sega Game Gear",
+      "shortname": "GGCheats",
+      "description": "Sega Game Gear (cheats mod)",
       "author": "drizzt",
       "url": "https://github.com/drizzt/openfpga-SMS",
-      "version": "1.6.1",
-      "date_release": "2026-09-05"
+      "version": "1.6.1-cheats.1",
+      "date_release": "2026-12-05"
     },
     "framework": {
       "target_product": "Analogue Pocket",

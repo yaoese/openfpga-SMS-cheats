@@ -50,7 +50,8 @@ set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) "upstre
 set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) "upstream/SEGASYS1_PRGDEC.v"]
 set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) "upstream/parts.v"]
 set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "upstream/sdram.sv"]
-set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "upstream/cheatcodes.sv"]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "upstream/cheat_lookup.sv"]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "cheat_manager.sv"]
 set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "upstream/savestates.sv"]
 
 # GG EEPROM cartridge (93C46)
